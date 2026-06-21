@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security Copilot</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>Security Copilot</h1>
+      <p class="tagline">AI-assisted vulnerability triage &amp; remediation reporting</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="scope-banner">
+      <strong>Scope:</strong> this tool only explains and prioritizes findings that a
+      scanner has already identified. It never generates exploit code or attack
+      instructions &mdash; see <code>README.md</code> for the full scope &amp; ethics note.
+    </section>
+
+    <section class="card">
+      <h2>1. Analyze a scan</h2>
+      <form id="analyze-form">
+        <div class="field">
+          <label for="scanner">Scanner format</label>
+          <select id="scanner" name="scanner">
+            <option value="trivy">Trivy (JSON)</option>
+            <option value="nmap">Nmap (XML)</option>
+            <option value="generic">Generic (JSON)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="file">Scan output file</label>
+          <input type="file" id="file" name="file" />
+        </div>
+
+        <div class="field samples">
+          <span class="samples-label">Or try a sample:</span>
+          <button type="button" class="link-btn" data-sample="trivy_scan.json" data-scanner="trivy">Trivy sample</button>
+          <button type="button" class="link-btn" data-sample="nmap_scan.xml" data-scanner="nmap">Nmap sample</button>
+          <button type="button" class="link-btn" data-sample="generic_scan.json" data-scanner="generic">Generic sample</button>
+        </div>
+
+        <button type="submit" class="primary-btn" id="analyze-btn">Analyze</button>
+      </form>
+      <p class="status" id="status" role="status"></p>
+    </section>
+
+    <section class="card results" id="results" hidden>
+      <div class="results-header">
+        <h2>2. Report</h2>
+        <div class="downloads">
+          <button class="secondary-btn" data-format="markdown" type="button">Download Markdown</button>
+          <button class="secondary-btn" data-format="html" type="button">Download HTML</button>
+          <button class="secondary-btn" data-format="json" type="button">Download JSON</button>
+        </div>
+      </div>
+
+      <dl class="meta" id="report-meta"></dl>
+
+      <div class="summary-grids">
+        <div>
+          <h3>By severity</h3>
+          <div class="badge-grid" id="severity-summary"></div>
+        </div>
+        <div>
+          <h3>By business priority</h3>
+          <div class="badge-grid" id="priority-summary"></div>
+        </div>
+      </div>
+
+      <div id="findings"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>
+        Security Copilot explains and prioritizes <strong>existing</strong> scan findings
+        only. Always verify remediation steps against vendor documentation before applying
+        changes in production.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

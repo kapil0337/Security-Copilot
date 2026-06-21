@@ -1,0 +1,16 @@
+# Core dependencies for running the Security Copilot CLI and API.
+pydantic>=2.6
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+typer>=0.12
+python-dotenv>=1.0
+markdown>=3.5
+langchain-groq>=0.1.3
+langchain-core>=0.2
+
+# Optional RAG stack (local CVE knowledge base grounding via embeddings + pgvector).
+# Comment out to run without RAG (falls back to keyword-based grounding).
+sentence-transformers>=2.6
+psycopg2-binary>=2.9
+numpy>=1.26

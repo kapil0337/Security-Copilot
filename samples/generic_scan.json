@@ -1,0 +1,37 @@
+{
+  "scanner": "generic-web-audit",
+  "asset": "checkout.example.com",
+  "findings": [
+    {
+      "id": "WEB-001",
+      "title": "TLS 1.0/1.1 enabled on public endpoint",
+      "description": "The web server accepts connections using TLS 1.0 and TLS 1.1, both of which are deprecated and known to be vulnerable to protocol downgrade and padding-oracle style attacks (e.g. BEAST, POODLE variants).",
+      "severity": "medium",
+      "cvss_score": 5.9,
+      "references": [
+        "https://datatracker.ietf.org/doc/html/rfc8996"
+      ]
+    },
+    {
+      "id": "WEB-002",
+      "title": "Missing HTTP Strict-Transport-Security header",
+      "description": "Responses do not include the Strict-Transport-Security header, allowing user agents to fall back to plaintext HTTP and exposing users to SSL-stripping attacks.",
+      "severity": "low",
+      "cvss_score": 3.7
+    },
+    {
+      "id": "WEB-003",
+      "title": "Outdated jQuery library with known prototype pollution issue",
+      "description": "The bundled jQuery version is affected by a documented prototype-pollution vulnerability in jQuery.extend() when used with untrusted objects.",
+      "severity": "high",
+      "cve_ids": ["CVE-2019-11358"],
+      "cvss_score": 6.1,
+      "package": "jquery",
+      "installed_version": "3.3.1",
+      "fixed_version": "3.4.0",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-11358"
+      ]
+    }
+  ]
+}

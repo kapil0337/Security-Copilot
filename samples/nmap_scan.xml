@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sample Nmap XML output (nmap -sV with the vulners script, -oX). Synthetic data for demos/tests. -->
+<nmaprun scanner="nmap" args="nmap -sV --script vulners -oX nmap_scan.xml 10.0.0.5 10.0.0.12" start="1750000000" version="7.94">
+  <host starttime="1750000000" endtime="1750000010">
+    <status state="up" reason="syn-ack"/>
+    <address addr="10.0.0.5" addrtype="ipv4"/>
+    <hostnames>
+      <hostname name="web01.internal" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack"/>
+        <service name="ssh" product="OpenSSH" version="7.4" extrainfo="protocol 2.0" ostype="Linux" method="probed" conf="10"/>
+        <script id="vulners" output="&#10;  cpe:/a:openbsd:openssh:7.4:&#10;&#9;CVE-2018-15473&#9;7.5&#9;https://vulners.com/cve/CVE-2018-15473&#10;&#9;CVE-2017-15906&#9;5.3&#9;https://vulners.com/cve/CVE-2017-15906&#10;"/>
+      </port>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack"/>
+        <service name="http" product="Apache httpd" version="2.4.49" extrainfo="(Unix)" method="probed" conf="10"/>
+        <script id="vulners" output="&#10;  cpe:/a:apache:http_server:2.4.49:&#10;&#9;CVE-2021-41773&#9;9.8&#9;https://vulners.com/cve/CVE-2021-41773&#10;&#9;CVE-2021-42013&#9;9.8&#9;https://vulners.com/cve/CVE-2021-42013&#10;"/>
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack"/>
+        <service name="https" product="Apache httpd" version="2.4.49" tunnel="ssl" method="probed" conf="10"/>
+      </port>
+    </ports>
+  </host>
+  <host starttime="1750000010" endtime="1750000020">
+    <status state="up" reason="syn-ack"/>
+    <address addr="10.0.0.12" addrtype="ipv4"/>
+    <hostnames>
+      <hostname name="db01.internal" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="3306">
+        <state state="open" reason="syn-ack"/>
+        <service name="mysql" product="MySQL" version="5.7.31" method="probed" conf="10"/>
+        <script id="vulners" output="&#10;  cpe:/a:mysql:mysql:5.7.31:&#10;&#9;CVE-2021-2154&#9;6.6&#9;https://vulners.com/cve/CVE-2021-2154&#10;"/>
+      </port>
+      <port protocol="tcp" portid="6379">
+        <state state="open" reason="syn-ack"/>
+        <service name="redis" product="Redis key-value store" version="5.0.7" method="probed" conf="10"/>
+      </port>
+    </ports>
+  </host>
+</nmaprun>
